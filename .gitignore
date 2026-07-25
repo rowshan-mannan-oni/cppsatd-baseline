@@ -1,0 +1,75 @@
+# ---- Reference PDFs -------------------------------------------------------
+# Copyrighted publisher PDFs. Kept locally, never committed: the repo becomes
+# public at Zenodo release and redistributing these is a licensing problem.
+# Note this is NOT a blanket *.pdf rule -- cppsatd-baseline/paper/main.pdf is
+# committed at the W8 freeze so the tagged submission matches what was uploaded.
+Papers/
+Summary/
+
+# ---- Data -----------------------------------------------------------------
+# Raw dataset is fetched from Zenodo 10.5281/zenodo.15562944, not vendored.
+# data/splits/ IS committed (frozen at G0) -- see negations below.
+cppsatd-baseline/data/raw/*
+!cppsatd-baseline/data/raw/.gitkeep
+!cppsatd-baseline/data/raw/PROVENANCE.md
+cppsatd-baseline/data/interim/
+cppsatd-baseline/data/cache/
+
+# ---- Runs -----------------------------------------------------------------
+# runs/results.csv IS committed -- it is the single source of truth (rule 2).
+cppsatd-baseline/runs/logs/*
+!cppsatd-baseline/runs/logs/.gitkeep
+cppsatd-baseline/runs/checkpoints/
+cppsatd-baseline/wandb/
+cppsatd-baseline/queue/*
+!cppsatd-baseline/queue/.gitkeep
+
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Environments ---------------------------------------------------------
+.venv/
+venv/
+env/
+.conda/
+.env
+# temp file `conda env create` leaves in the cwd when environment.yml has pip deps
+condaenv.*.requirements.txt
+
+# ---- LaTeX ----------------------------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.brf
+*.nav
+*.snm
+*.vrb
+
+# ---- Editors / OS ---------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/

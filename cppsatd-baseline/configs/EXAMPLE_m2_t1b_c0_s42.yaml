@@ -1,0 +1,31 @@
+# Template config. One YAML == one run == the atomic unit of an experiment (§6).
+# Copy, rename to <model>_<task>_<context>_<imbalance>_s<seed>.yaml, drop in queue/.
+#
+# Naming: the filename must be reconstructible from the fields below, so a registry row
+# can always be traced back to the config that produced it.
+
+run_id: m2_t1b_c0_s42          # unique; becomes the runs/logs/ subdirectory name
+
+task: t1b                      # t1 | t1b | t2
+split: t1b_strat               # must name a file in data/splits/ -- frozen at G0
+model: M2                      # B4 | M1 | M2 | M3 | M4 | M5 | M6
+model_name: microsoft/codebert-base
+context: C0                    # C0 C1 C2 C3 C4 C2p C2s
+imbalance: I0                  # I0 I1 I2 I3 I4 I5   (T2 only; I0 elsewhere)
+seed: 42                       # one of {13, 42, 1337} -- all three for any reported number
+
+train:
+  max_length: 512
+  batch_size: 16               # 8 + grad_accum 2 on an 8 GB card (risk R9)
+  grad_accum: 1
+  lr: 2.0e-5
+  epochs: 5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  early_stopping_patience: 2   # on val macro-F1
+  fp16: true
+
+eval:
+  metrics: [macro_f1, per_class_f1, mcc, accuracy]
+  exclude_documentation_variant: true   # emit macro-F1 with and without the class
+  save_predictions: true                # required -- McNemar needs the paired preds

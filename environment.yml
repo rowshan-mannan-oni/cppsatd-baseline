@@ -1,0 +1,45 @@
+# Conda environment for the CppSATD baseline study.
+#   conda env create -f environment.yml
+#   conda activate cppsatd
+#
+# Torch is installed from the CUDA 12.6 wheel index rather than conda-forge so the
+# same file works on the university GPU server and on Windows laptops. If you are on
+# a CPU-only box, swap the --extra-index-url line for the default PyPI index.
+name: cppsatd
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # --- core numerics ---------------------------------------------------
+      - numpy==2.1.3
+      - pandas==2.2.3
+      - scipy==1.14.1
+      - scikit-learn==1.5.2
+      - xgboost==2.1.3           # B3
+      - imbalanced-learn==0.12.4 # I4 (SMOTE)
+      - statsmodels==0.14.4      # McNemar's test
+
+      # --- deep learning ---------------------------------------------------
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.6.0
+      - transformers==4.48.0     # M1-M4
+      - tokenizers==0.21.0
+      - datasets==3.2.0
+      - accelerate==1.2.1
+      - sentencepiece==0.2.0     # CodeT5 / Flan-T5
+      - peft==0.14.0             # M5 QLoRA
+      - bitsandbytes==0.45.0     # M5 4-bit
+      - safetensors==0.4.5
+
+      # --- experiment plumbing --------------------------------------------
+      - pyyaml==6.0.2            # configs/
+      - tqdm==4.67.1
+      - tabulate==0.9.0          # make_tables.py
+      - matplotlib==3.9.3
+      - seaborn==0.13.2
+
+      # --- dev -------------------------------------------------------------
+      - pytest==8.3.4
+      - ruff==0.8.4

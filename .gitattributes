@@ -1,0 +1,21 @@
+# Windows laptops + a Linux GPU server share this repo. Normalise line endings in the
+# index so a checkout on either side does not show every file as modified.
+* text=auto eol=lf
+
+*.py    text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.tex   text eol=lf
+*.bib   text eol=lf
+*.sh    text eol=lf
+*.ps1   text eol=crlf
+
+# runs/results.csv is append-only and merged by hand when two people append at once;
+# LF keeps those diffs readable.
+*.csv   text eol=lf
+
+*.pdf   binary
+*.png   binary
+*.jpg   binary
