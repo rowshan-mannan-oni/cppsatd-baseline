@@ -18,7 +18,7 @@
 
 | Gate | Week | Due | Rowshan | Hamim | Mainul | Verdict |
 |---|---|---|---|---|---|---|
-| **G0** foundation and lock-down | W0 | Sun 2 Aug | ⬜ 0/7 | ⬜ 1/7 | ⬜ 0/5 | ⬜ |
+| **G0** foundation and lock-down | W0 | Sun 2 Aug | 🟡 2/7 | ⬜ 1/7 | ⬜ 0/5 | ⬜ |
 | **G1** baselines B0–B4 | W1 | Sun 9 Aug | ⬜ | ⬜ | ⬜ | ⬜ |
 | **G2** RQ1 + RQ2 answered | W2 | Sun 16 Aug | ⬜ | ⬜ | ⬜ | ⬜ |
 | **G3** RQ3 answered, incl. directional | W3 | Sun 23 Aug | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -100,11 +100,20 @@ did not happen · `queue/` not calendars · splits frozen at G0 · branch per pe
 | Version string | ⚠️ **none set** — record as "(none)" |
 | `manual_annotations.csv` (21.7 MB) | ✅ on disk, byte-exact |
 | `Annotation_Reference_Document.pdf` | ✅ on disk — Mainul's ICL definitions |
-| `cppsatd.data.extraction.zip` | ✅ on disk — **check for ETF/HTF patterns** |
+| `cppsatd.data.extraction.zip` | ✅ extracted — **21 ETF + 656 HTF patterns present, counts exact** |
 | `cppsatd.csv` (297 MB) | ⬜ needed only for the 531,367 count |
 | `repos.zip` (5.06 GB) | ⬜ **no W0 task needs it** |
-| Counts reproduced | ⬜ |
-| Dedup report | ⬜ |
+| Counts reproduced | ✅ [COUNTS.md](../cppsatd-baseline/data/COUNTS.md) — all checkable counts match |
+| Schema documented | ✅ [SCHEMA.md](../cppsatd-baseline/data/SCHEMA.md) — token distributions pending |
+| Dedup report | 🟡 preview: **12.82% exact duplicates** |
+| Splits frozen | ⬜ |
+
+### Verified dataset facts
+
+35,098 rows · 8,242 / 3,917 / 442 / 422 / 46 · skew **179.2:1** · **13,069** SATD vs
+**22,029** NON-SATD. The **§3.1 ceiling arithmetic closes with no slack**: 22,029 =
+FP 5,929 + TN 16,100, and 13,069 = TP 13,044 + FN 25. The 13,044/13,069 gap is exactly the
+25 non-candidate SATD, decomposing as 17 Design/Code + 4 Requirement + 4 Defect.
 
 ---
 
@@ -112,7 +121,7 @@ did not happen · `queue/` not calendars · splits frozen at G0 · branch per pe
 
 | # | Risk | Status |
 |---|---|---|
-| R1 | Split leakage from duplicate comments | 🟡 **live** — unmeasured until DEDUP_REPORT exists |
+| R1 | Split leakage from duplicate comments | 🔴 **FIRED** — 12.82% exact duplicates, over the 5% threshold. Splits **must** be dedup-aware |
 | R2 | Scooped | ✅ novelty re-verified 25 Jul; re-check at G7 |
 | R3 | §3.1 ceiling diluted into "we beat keywords" | 🟡 live for the whole project; Rowshan has veto |
 | R4 | Documentation class scores 0.000 F1 | 🟡 expected; it is a *result*, not a failure |
@@ -143,6 +152,17 @@ did not happen · `queue/` not calendars · splits frozen at G0 · branch per pe
 ⬜ every cited paper read by an author, no statistic from a secondary summary
 
 ---
+
+## ⚠️ New constraints discovered 25 Jul — these change the design
+
+| # | Finding | Hits | Consequence |
+|---|---|---|---|
+| A | `comment_id` is **not unique** (2,144 repeats, ids restart per project) | splits, LOPO, Hamim's assertions | row key must be **`(projectname, comment_id)`** or the row index |
+| B | **No candidate flag in the CSV** | **T1b**, the paper's *primary* detection result | 18,973 must be re-derived by running ETF/HTF; B0 moves onto T1b's critical path, and reproducing 18,973 is itself a validation result |
+| C | `preceding_code` **48.07% empty** vs `succeeding_code` 9.21%; **35.92%** of `preceding_code` contains its own comment vs 0.35% | **C3, the directional probe** | confounded twice over; assembly must strip the comment and the primary comparison must run on the both-present subset |
+| D | **12.82% exact duplicates** | every number for six weeks | dedup-aware splits, non-negotiable |
+| E | LOPO with `bitcoin` held out has **zero** Documentation test examples (react-native has 1) | LOPO protocol | macro-F1 becomes a 4-class average unless stated; decide before freezing splits |
+| F | `preceding_code` p99 = 43 lines, `succeeding_code` p99 = 29 | **C3 vs C4** | ±16 lines already captures ≥ p90 of both; C3 and C4 will be near-identical for most rows |
 
 ## Open decisions
 

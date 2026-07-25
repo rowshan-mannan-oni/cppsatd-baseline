@@ -28,8 +28,40 @@ quotable finding.
 | 1 | Sheikhaei protocol checklist, headline numbers verified against source tables | `docs/SHEIKHAEI_PROTOCOL.md` | ⬜ not started — **needs no data** |
 | 2 | CASTI-vs-Sheikhaei reconciliation design doc (~1 page) | design doc | ⬜ not started — **needs no data** |
 | 3 | Context assembly, 7 conditions, symmetric budgeting + budget logging | `src/context.py` | ⬜ **file does not exist** — see below |
-| 4 | Token-length distributions for both code fields | from Rowshan's `SCHEMA.md` | ⬜ blocked — **ask him, due Fri 31 Jul** |
+| 4 | Token-length distributions for both code fields | from Rowshan's `SCHEMA.md` | 🟡 **line-level delivered 25 Jul — read it, it is bad news**; token counts pending |
 | 5 | Qwen-Coder 7B loads in 4-bit, one forward pass | smoke test | 🟡 dependencies ready, **model not pulled**, server unverified |
+
+### 🔴 Item 4 — your headline contribution is confounded twice over
+
+Measured on all 35,098 rows (`data/SCHEMA.md` §5–6):
+
+| | `preceding_code` | `succeeding_code` |
+|---|---|---|
+| **empty** | **48.07%** | **9.21%** |
+| median lines | 1 | 4 |
+| **contains its own comment** | **35.92%** | 0.35% |
+
+**C2p has no input at all for nearly half the dataset, while C2s has input for 91%.** And
+where `preceding_code` does exist, a third of the time it holds the whole enclosing block
+*with the comment inside it* — it is not "the lines before the comment". A raw C2p-vs-C2s
+gap would measure input availability and comment leakage, not direction.
+
+**What this forces, decided before W3:**
+
+1. Run the directional probe on the **both-directions-non-empty subset** (≈51% of rows).
+   That is the honest primary number.
+2. **Strip the comment from the code fields during assembly**, with normalised matching —
+   `str.replace` will not work. Reference implementation:
+   `scripts/profile_schema.py::normalise_comment`.
+3. Report the full-set version alongside, availability gap stated.
+4. **The asymmetry is itself a finding**: C++ SATD comments are ~5× more likely to have
+   code after them than before. That is a corpus fact, model-independent, and it survives
+   even if the modelling result comes out null.
+
+**And your C3-vs-C4 worry is confirmed:** `preceding_code` p99 = 43 lines,
+`succeeding_code` p99 = 29. **C3 (±16) already captures ≥ p90 of both fields**, so C3 and
+C4 will be near-identical for most rows. Consider dropping one, or defining C4 explicitly
+as "full, and here is how often it exceeds C3" with the number stated.
 
 ### ⚠️ Item 3 — layout discrepancy to settle now
 
