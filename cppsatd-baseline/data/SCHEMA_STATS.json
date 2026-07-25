@@ -1,0 +1,227 @@
+{
+  "source": "manual_annotations.csv",
+  "rows": 35098,
+  "columns": [
+    "comment_id",
+    "commenttext",
+    "preceding_code",
+    "succeeding_code",
+    "file_id",
+    "projectname",
+    "manual_annotation"
+  ],
+  "fields": {
+    "comment_id": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "whitespace_only": 0,
+      "unique": 32954
+    },
+    "commenttext": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "whitespace_only": 0,
+      "unique": 30598
+    },
+    "preceding_code": {
+      "empty": 16870,
+      "empty_pct": 48.07,
+      "whitespace_only": 0,
+      "unique": 16442
+    },
+    "succeeding_code": {
+      "empty": 3231,
+      "empty_pct": 9.21,
+      "whitespace_only": 0,
+      "unique": 29133
+    },
+    "file_id": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "whitespace_only": 0,
+      "unique": 9341
+    },
+    "projectname": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "whitespace_only": 0,
+      "unique": 5
+    },
+    "manual_annotation": {
+      "empty": 0,
+      "empty_pct": 0.0,
+      "whitespace_only": 0,
+      "unique": 6
+    }
+  },
+  "labels": {
+    "NON-SATD": 22029,
+    "DESIGN/CODE": 8242,
+    "REQUIREMENT": 3917,
+    "DEFECT": 442,
+    "TEST": 422,
+    "DOCUMENTATION": 46
+  },
+  "satd_rows": 13069,
+  "non_satd_rows": 22029,
+  "class_skew": 179.2,
+  "per_project": {
+    "DEFECT": {
+      "bitcoin": 16,
+      "godot": 102,
+      "react-native": 7,
+      "swift": 106,
+      "tensorflow": 211,
+      "All": 442
+    },
+    "DESIGN/CODE": {
+      "bitcoin": 121,
+      "godot": 1293,
+      "react-native": 164,
+      "swift": 2960,
+      "tensorflow": 3704,
+      "All": 8242
+    },
+    "DOCUMENTATION": {
+      "bitcoin": 0,
+      "godot": 11,
+      "react-native": 1,
+      "swift": 5,
+      "tensorflow": 29,
+      "All": 46
+    },
+    "NON-SATD": {
+      "bitcoin": 1153,
+      "godot": 6528,
+      "react-native": 414,
+      "swift": 5550,
+      "tensorflow": 8384,
+      "All": 22029
+    },
+    "REQUIREMENT": {
+      "bitcoin": 42,
+      "godot": 589,
+      "react-native": 55,
+      "swift": 1240,
+      "tensorflow": 1991,
+      "All": 3917
+    },
+    "TEST": {
+      "bitcoin": 9,
+      "godot": 22,
+      "react-native": 13,
+      "swift": 10,
+      "tensorflow": 368,
+      "All": 422
+    },
+    "All": {
+      "bitcoin": 1341,
+      "godot": 8545,
+      "react-native": 654,
+      "swift": 9871,
+      "tensorflow": 14687,
+      "All": 35098
+    }
+  },
+  "sizes": {
+    "commenttext": {
+      "lines": {
+        "mean": 3.69,
+        "min": 1,
+        "max": 725,
+        "zero_pct": 0.0,
+        "p50": 1,
+        "p75": 3,
+        "p90": 7,
+        "p95": 11,
+        "p99": 33
+      },
+      "chars": {
+        "mean": 182.49,
+        "min": 3,
+        "max": 32767,
+        "zero_pct": 0.0,
+        "p50": 77,
+        "p75": 173,
+        "p90": 352,
+        "p95": 590,
+        "p99": 2232
+      }
+    },
+    "preceding_code": {
+      "lines": {
+        "mean": 4.73,
+        "min": 0,
+        "max": 418,
+        "zero_pct": 48.07,
+        "p50": 1,
+        "p75": 5,
+        "p90": 12,
+        "p95": 18,
+        "p99": 43
+      },
+      "chars": {
+        "mean": 211.78,
+        "min": 0,
+        "max": 26456,
+        "zero_pct": 48.07,
+        "p50": 3,
+        "p75": 213,
+        "p90": 524,
+        "p95": 798,
+        "p99": 1955
+      }
+    },
+    "succeeding_code": {
+      "lines": {
+        "mean": 5.28,
+        "min": 0,
+        "max": 452,
+        "zero_pct": 9.21,
+        "p50": 4,
+        "p75": 6,
+        "p90": 11,
+        "p95": 15,
+        "p99": 29
+      },
+      "chars": {
+        "mean": 180.94,
+        "min": 0,
+        "max": 32767,
+        "zero_pct": 9.21,
+        "p50": 99,
+        "p75": 219,
+        "p90": 408,
+        "p95": 578,
+        "p99": 1209
+      }
+    }
+  },
+  "asymmetry": {
+    "preceding_empty_pct": 48.07,
+    "succeeding_empty_pct": 9.21,
+    "both_empty_pct": 3.87,
+    "preceding_median_lines": 1,
+    "succeeding_median_lines": 4,
+    "preceding_mean_lines": 4.73,
+    "succeeding_mean_lines": 5.28
+  },
+  "containment": {
+    "preceding_code": {
+      "sampled": 2592,
+      "contains_comment": 931,
+      "pct": 35.92
+    },
+    "succeeding_code": {
+      "sampled": 4578,
+      "contains_comment": 16,
+      "pct": 0.35
+    }
+  },
+  "duplicates_preview": {
+    "exact_dup_rows": 4500,
+    "exact_dup_pct": 12.82,
+    "normalised_dup_rows": 4673,
+    "normalised_dup_pct": 13.31
+  }
+}
