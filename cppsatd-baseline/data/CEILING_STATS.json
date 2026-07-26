@@ -1,0 +1,117 @@
+{
+  "patterns": {
+    "n_etf": 21,
+    "n_htf": 656,
+    "n_htf_compiled": 654,
+    "n_htf_dropped_uncompilable": 2,
+    "htf_dropped": [
+      "the hell[",
+      "is hell["
+    ]
+  },
+  "published": {
+    "n_total_comments": 531367,
+    "n_manual": 35098,
+    "n_candidates": 18973,
+    "n_etf": 13739,
+    "n_htf": 5234,
+    "n_non_candidates": 16125,
+    "tp": 13044,
+    "fp": 5929,
+    "fn": 25,
+    "tn": 16100
+  },
+  "manual": {
+    "n_rows": 35098,
+    "n_etf": 13901,
+    "n_htf": 5303,
+    "n_candidates": 19204,
+    "n_non_candidates": 15894,
+    "delta_etf": 162,
+    "delta_htf": 69,
+    "delta_candidates": 231
+  },
+  "ceiling_t1": {
+    "tp": 13044,
+    "fp": 6160,
+    "fn": 25,
+    "tn": 15869,
+    "precision": 0.6792,
+    "recall": 0.9981,
+    "f1": 0.8084
+  },
+  "ceiling_t1_published": {
+    "tp": 13044,
+    "fp": 5929,
+    "fn": 25,
+    "tn": 16100,
+    "precision": 0.6875,
+    "recall": 0.9981,
+    "f1": 0.8142
+  },
+  "ceiling_t1b": {
+    "tp": 13044,
+    "fp": 6160,
+    "fn": 0,
+    "tn": 0,
+    "precision": 0.6792,
+    "recall": 1.0,
+    "f1": 0.809,
+    "note": "degenerate by construction: every T1b row is a keyword match"
+  },
+  "false_negatives": {
+    "n": 25,
+    "by_class": {
+      "DEFECT": 4,
+      "DESIGN/CODE": 17,
+      "REQUIREMENT": 4
+    },
+    "by_project": {
+      "bitcoin": 1,
+      "godot": 4,
+      "react-native": 2,
+      "swift": 6,
+      "tensorflow": 12
+    }
+  },
+  "by_project": {
+    "bitcoin": {
+      "n_rows": 1341,
+      "n_candidates": 497,
+      "n_etf": 219,
+      "n_htf": 278
+    },
+    "godot": {
+      "n_rows": 8545,
+      "n_candidates": 3900,
+      "n_etf": 2259,
+      "n_htf": 1641
+    },
+    "react-native": {
+      "n_rows": 654,
+      "n_candidates": 370,
+      "n_etf": 253,
+      "n_htf": 117
+    },
+    "swift": {
+      "n_rows": 9871,
+      "n_candidates": 6567,
+      "n_etf": 4653,
+      "n_htf": 1914
+    },
+    "tensorflow": {
+      "n_rows": 14687,
+      "n_candidates": 7870,
+      "n_etf": 6517,
+      "n_htf": 1353
+    }
+  },
+  "full_corpus": {
+    "n_rows": 531367,
+    "n_rows_published": 531367,
+    "n_etf": 17865,
+    "n_htf": 7464,
+    "n_candidates": 25329,
+    "delta_candidates": 6356
+  }
+}

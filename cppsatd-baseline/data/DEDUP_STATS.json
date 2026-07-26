@@ -1,0 +1,931 @@
+{
+  "n_rows": 35098,
+  "exact": {
+    "manual": {
+      "n_rows": 35098,
+      "n_groups": 1851,
+      "rows_in_groups": 6351,
+      "rows_removable": 4500,
+      "pct_rows_in_groups": 18.1
+    },
+    "candidates": {
+      "n_rows": 19204,
+      "n_groups": 1430,
+      "rows_in_groups": 3847,
+      "rows_removable": 2417,
+      "pct_rows_in_groups": 20.03
+    },
+    "satd": {
+      "n_rows": 13069,
+      "n_groups": 1020,
+      "rows_in_groups": 2830,
+      "rows_removable": 1810,
+      "pct_rows_in_groups": 21.65
+    },
+    "non_satd": {
+      "n_rows": 22029,
+      "n_groups": 830,
+      "rows_in_groups": 3512,
+      "rows_removable": 2682,
+      "pct_rows_in_groups": 15.94
+    },
+    "cross_project": {
+      "n_groups": 47,
+      "n_rows": 415,
+      "pct_of_set": 1.18
+    },
+    "top_groups": [
+      {
+        "count": 298,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 298
+        },
+        "text": "// from @llvm-project"
+      },
+      {
+        "count": 233,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 233
+        },
+        "text": "// namespace tensorflow"
+      },
+      {
+        "count": 183,
+        "projects": [
+          "bitcoin",
+          "godot",
+          "react-native",
+          "swift",
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 183
+        },
+        "text": "// namespace"
+      },
+      {
+        "count": 88,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 88
+        },
+        "text": "// namespace tflite"
+      },
+      {
+        "count": 72,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 72
+        },
+        "text": "// namespace xla"
+      },
+      {
+        "count": 55,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 55
+        },
+        "text": "// namespace gpu"
+      },
+      {
+        "count": 46,
+        "projects": [
+          "react-native"
+        ],
+        "labels": {
+          "NON-SATD": 46
+        },
+        "text": "/* \\n  * Copyright (c) Meta Platforms, Inc. and affiliates. \\n  * \\n  * This source code is licensed under the MIT license found in the \\n  * LICENSE file in the root directory of this source tree. \\n  */"
+      },
+      {
+        "count": 38,
+        "projects": [
+          "swift"
+        ],
+        "labels": {
+          "DESIGN/CODE": 38
+        },
+        "text": "// FIXME this drops the error on the floor."
+      },
+      {
+        "count": 38,
+        "projects": [
+          "swift"
+        ],
+        "labels": {
+          "DESIGN/CODE": 38
+        },
+        "text": "// FIXME: Verify ExtInfo state is correct, not working by accident."
+      },
+      {
+        "count": 37,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "REQUIREMENT": 37
+        },
+        "text": "// A special GPU kernel for int32. \\n // TODO(b/25387198): Also enable int32 in device memory. This kernel \\n // registration requires all int32 inputs and outputs to be in host memory."
+      }
+    ],
+    "conflicts": {
+      "groups_binary_conflict": 8,
+      "rows_binary_conflict": 26,
+      "groups_five_class_conflict": 34,
+      "rows_five_class_conflict": 153,
+      "examples": [
+        {
+          "text": "// TODO",
+          "n_rows": 30,
+          "labels": {
+            "REQUIREMENT": 25,
+            "TEST": 5
+          },
+          "projects": [
+            "godot",
+            "react-native",
+            "swift",
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(b/123753214): See comment in dataset_ops.cc.",
+          "n_rows": 21,
+          "labels": {
+            "DESIGN/CODE": 20,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME",
+          "n_rows": 11,
+          "labels": {
+            "DESIGN/CODE": 3,
+            "REQUIREMENT": 8
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "/*FIXME:*/",
+          "n_rows": 9,
+          "labels": {
+            "DESIGN/CODE": 7,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: Don't let placeholder types escape type resolution.\n// For now, just return the placeholder type.",
+          "n_rows": 9,
+          "labels": {
+            "DESIGN/CODE": 8,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: (transitional) increment the redundant \"always-on\" counter.",
+          "n_rows": 5,
+          "labels": {
+            "DESIGN/CODE": 4,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: Ignore submodules, which are empty for now.",
+          "n_rows": 5,
+          "labels": {
+            "DESIGN/CODE": 4,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// ?",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 3,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot",
+            "swift",
+            "tensorflow"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// ???",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "godot",
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(b/22689637): Eliminate the explicit namespace if possible.",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// Take advantage of cxx11 to give the compiler information it can use to\n// optimize the code.",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "NON-SATD": 3
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// namespace refactoring",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "NON-SATD": 2
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// static?",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 3,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "/* unused */",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot",
+            "react-native"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// Required to document import options in the class reference.",
+          "n_rows": 3,
+          "labels": {
+            "DOCUMENTATION": 2,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// TODO(b/246806634): Tensorflow DT_INT4 type doesn't exist yet",
+          "n_rows": 3,
+          "labels": {
+            "REQUIREMENT": 2,
+            "TEST": 1
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(hyeontaek): kAlwaysCopy should clone the buffer, but the PjRt\n// API does not have efficient buffer cloning on the same device.",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(skyewm): improve error message",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "TEST": 2
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(yangzihao): Send in arbitrary dilation rates after the dilated\n// conv is supported.",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO:",
+          "n_rows": 3,
+          "labels": {
+            "REQUIREMENT": 1,
+            "TEST": 2
+          },
+          "projects": [
+            "react-native"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "/*\n   * The following are all the class fields that are stored\n   * in each UnicodeString object.\n   * Note that UnicodeString has virtual functions,\n   * there",
+          "n_rows": 2,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "/* TODO sort and resolve conflicting features? */\n/* active_features.qsort (); */",
+          "n_rows": 2,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME(noncopyable_generics): Do something with InverseReqs, or just use\n// getRequirements() above and update the tests.",
+          "n_rows": 2,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: SemanticContextKind::CurrentModule is not correct.\n// Use 'None' (and fix prioritization) or introduce a new context.",
+          "n_rows": 2,
+          "labels": {
+            "DEFECT": 1,
+            "DESIGN/CODE": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: The logic for resolving `assocRef` does not reapply function\n// conversions, which is problematic if `derivativeFn` is a `partial_apply`\n// instructio",
+          "n_rows": 2,
+          "labels": {
+            "DEFECT": 1,
+            "DESIGN/CODE": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        }
+      ]
+    }
+  },
+  "normalised": {
+    "manual": {
+      "n_rows": 35098,
+      "n_groups": 1895,
+      "rows_in_groups": 6571,
+      "rows_removable": 4676,
+      "pct_rows_in_groups": 18.72
+    },
+    "candidates": {
+      "n_rows": 19204,
+      "n_groups": 1450,
+      "rows_in_groups": 3938,
+      "rows_removable": 2488,
+      "pct_rows_in_groups": 20.51
+    },
+    "satd": {
+      "n_rows": 13069,
+      "n_groups": 1032,
+      "rows_in_groups": 2887,
+      "rows_removable": 1855,
+      "pct_rows_in_groups": 22.09
+    },
+    "non_satd": {
+      "n_rows": 22029,
+      "n_groups": 863,
+      "rows_in_groups": 3676,
+      "rows_removable": 2813,
+      "pct_rows_in_groups": 16.69
+    },
+    "cross_project": {
+      "n_groups": 69,
+      "n_rows": 556,
+      "pct_of_set": 1.58
+    },
+    "top_groups": [
+      {
+        "count": 298,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 298
+        },
+        "text": "// from @llvm-project"
+      },
+      {
+        "count": 233,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 233
+        },
+        "text": "// namespace tensorflow"
+      },
+      {
+        "count": 184,
+        "projects": [
+          "bitcoin",
+          "godot",
+          "react-native",
+          "swift",
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 184
+        },
+        "text": "// namespace"
+      },
+      {
+        "count": 88,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 88
+        },
+        "text": "// namespace tflite"
+      },
+      {
+        "count": 72,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 72
+        },
+        "text": "// namespace xla"
+      },
+      {
+        "count": 55,
+        "projects": [
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 55
+        },
+        "text": "// namespace gpu"
+      },
+      {
+        "count": 47,
+        "projects": [
+          "godot",
+          "react-native",
+          "swift",
+          "tensorflow"
+        ],
+        "labels": {
+          "REQUIREMENT": 42,
+          "TEST": 5
+        },
+        "text": "//todo"
+      },
+      {
+        "count": 46,
+        "projects": [
+          "godot",
+          "react-native",
+          "tensorflow"
+        ],
+        "labels": {
+          "NON-SATD": 46
+        },
+        "text": "/* static */"
+      },
+      {
+        "count": 46,
+        "projects": [
+          "react-native"
+        ],
+        "labels": {
+          "NON-SATD": 46
+        },
+        "text": "/* \\n  * Copyright (c) Meta Platforms, Inc. and affiliates. \\n  * \\n  * This source code is licensed under the MIT license found in the \\n  * LICENSE file in the root directory of this source tree. \\n  */"
+      },
+      {
+        "count": 38,
+        "projects": [
+          "swift"
+        ],
+        "labels": {
+          "DESIGN/CODE": 38
+        },
+        "text": "// FIXME: Verify ExtInfo state is correct, not working by accident."
+      }
+    ],
+    "conflicts": {
+      "groups_binary_conflict": 8,
+      "rows_binary_conflict": 29,
+      "groups_five_class_conflict": 34,
+      "rows_five_class_conflict": 177,
+      "examples": [
+        {
+          "text": "//todo",
+          "n_rows": 47,
+          "labels": {
+            "REQUIREMENT": 42,
+            "TEST": 5
+          },
+          "projects": [
+            "godot",
+            "react-native",
+            "swift",
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(b/123753214): See comment in dataset_ops.cc.",
+          "n_rows": 21,
+          "labels": {
+            "DESIGN/CODE": 20,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "/*FIXME*/",
+          "n_rows": 13,
+          "labels": {
+            "DESIGN/CODE": 5,
+            "REQUIREMENT": 8
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME:",
+          "n_rows": 10,
+          "labels": {
+            "DESIGN/CODE": 8,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "godot",
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: Don't let placeholder types escape type resolution.\n// For now, just return the placeholder type.",
+          "n_rows": 9,
+          "labels": {
+            "DESIGN/CODE": 8,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "/* unused */",
+          "n_rows": 5,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "NON-SATD": 3
+          },
+          "projects": [
+            "godot",
+            "react-native"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// ?",
+          "n_rows": 5,
+          "labels": {
+            "DESIGN/CODE": 4,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot",
+            "swift",
+            "tensorflow"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// FIXME: (transitional) increment the redundant \"always-on\" counter.",
+          "n_rows": 5,
+          "labels": {
+            "DESIGN/CODE": 4,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME: Ignore submodules, which are empty for now.",
+          "n_rows": 5,
+          "labels": {
+            "DESIGN/CODE": 4,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "/**\n      * TODO:\n      */",
+          "n_rows": 4,
+          "labels": {
+            "REQUIREMENT": 2,
+            "TEST": 2
+          },
+          "projects": [
+            "godot",
+            "react-native"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// ???",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "godot",
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME?",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 3,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(b/22689637): Eliminate the explicit namespace if possible.",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// Take advantage of cxx11 to give the compiler information it can use to\n// optimize the code.",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "NON-SATD": 3
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// namespace refactoring",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "NON-SATD": 2
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// static?",
+          "n_rows": 4,
+          "labels": {
+            "DESIGN/CODE": 3,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// Required to document import options in the class reference.",
+          "n_rows": 3,
+          "labels": {
+            "DOCUMENTATION": 2,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "// TODO(b/246806634): Tensorflow DT_INT4 type doesn't exist yet",
+          "n_rows": 3,
+          "labels": {
+            "REQUIREMENT": 2,
+            "TEST": 1
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(hyeontaek): kAlwaysCopy should clone the buffer, but the PjRt\n// API does not have efficient buffer cloning on the same device.",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "REQUIREMENT": 2
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(skyewm): improve error message",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "TEST": 2
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// TODO(yangzihao): Send in arbitrary dilation rates after the dilated\n// conv is supported.",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "tensorflow"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "//bug?",
+          "n_rows": 3,
+          "labels": {
+            "DESIGN/CODE": 2,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "/*\n   * The following are all the class fields that are stored\n   * in each UnicodeString object.\n   * Note that UnicodeString has virtual functions,\n   * there",
+          "n_rows": 2,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "NON-SATD": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": true
+        },
+        {
+          "text": "/* TODO sort and resolve conflicting features? */\n/* active_features.qsort (); */",
+          "n_rows": 2,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "godot"
+          ],
+          "binary_conflict": false
+        },
+        {
+          "text": "// FIXME(noncopyable_generics): Do something with InverseReqs, or just use\n// getRequirements() above and update the tests.",
+          "n_rows": 2,
+          "labels": {
+            "DESIGN/CODE": 1,
+            "REQUIREMENT": 1
+          },
+          "projects": [
+            "swift"
+          ],
+          "binary_conflict": false
+        }
+      ]
+    }
+  },
+  "policy": {
+    "grouping_key": "src.data.normalise_comment(commenttext)",
+    "n_groups_manual": 30422,
+    "n_groups_candidates": 16716,
+    "n_groups_satd": 11214,
+    "largest_group_rows": 298,
+    "largest_group_pct": 0.85
+  }
+}

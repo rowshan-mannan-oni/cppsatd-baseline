@@ -1,3 +1,9 @@
+[tool.ruff]
+# data/ is vendored third-party material -- the authors' extraction notebooks live in
+# data/raw/cppsatd.data.extraction/ and carry 82 lint errors that are not ours to fix.
+# Their quirks are ported deliberately in src/candidates.py; see COUNTS.md §3.
+exclude = ["data"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 markers = [

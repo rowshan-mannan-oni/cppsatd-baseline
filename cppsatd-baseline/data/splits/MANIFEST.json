@@ -1,0 +1,518 @@
+{
+  "provenance": {
+    "grouping_key": "src.data.normalise_comment(commenttext)",
+    "row_id": "zero-based row index into manual_annotations.csv",
+    "splitter": "sklearn.model_selection.StratifiedGroupKFold",
+    "seed": 42,
+    "input_sha256": "b871cfcabaee6b152fb999d5c106567169076eb9d0595d002e0c3962b13e0599",
+    "n_rows": 35098
+  },
+  "splits": {
+    "t1_strat_train": {
+      "n": 25047,
+      "pct": 71.36,
+      "n_groups": 21480,
+      "n_satd": 9353,
+      "class_counts": {
+        "NON-SATD": 15694,
+        "DESIGN/CODE": 5909,
+        "REQUIREMENT": 2826,
+        "DEFECT": 317,
+        "TEST": 271,
+        "DOCUMENTATION": 30
+      },
+      "project_counts": {
+        "tensorflow": 10606,
+        "swift": 6957,
+        "godot": 6041,
+        "bitcoin": 970,
+        "react-native": 473
+      }
+    },
+    "t1_strat_val": {
+      "n": 5222,
+      "pct": 14.88,
+      "n_groups": 4612,
+      "n_satd": 2041,
+      "class_counts": {
+        "NON-SATD": 3181,
+        "DESIGN/CODE": 1259,
+        "REQUIREMENT": 632,
+        "DEFECT": 62,
+        "TEST": 79,
+        "DOCUMENTATION": 9
+      },
+      "project_counts": {
+        "tensorflow": 2076,
+        "swift": 1537,
+        "godot": 1305,
+        "bitcoin": 188,
+        "react-native": 116
+      }
+    },
+    "t1_strat_test": {
+      "n": 4829,
+      "pct": 13.76,
+      "n_groups": 4330,
+      "n_satd": 1675,
+      "class_counts": {
+        "NON-SATD": 3154,
+        "DESIGN/CODE": 1074,
+        "REQUIREMENT": 459,
+        "DEFECT": 63,
+        "TEST": 72,
+        "DOCUMENTATION": 7
+      },
+      "project_counts": {
+        "tensorflow": 2005,
+        "swift": 1377,
+        "godot": 1199,
+        "bitcoin": 183,
+        "react-native": 65
+      }
+    },
+    "t1b_strat_train": {
+      "n": 13649,
+      "pct": 38.89,
+      "n_groups": 11852,
+      "n_satd": 9334,
+      "class_counts": {
+        "NON-SATD": 4315,
+        "DESIGN/CODE": 5894,
+        "REQUIREMENT": 2823,
+        "DEFECT": 316,
+        "TEST": 271,
+        "DOCUMENTATION": 30
+      },
+      "project_counts": {
+        "tensorflow": 5540,
+        "swift": 4681,
+        "godot": 2805,
+        "bitcoin": 355,
+        "react-native": 268
+      },
+      "pct_of_candidates": 71.07
+    },
+    "t1b_strat_val": {
+      "n": 2984,
+      "pct": 8.5,
+      "n_groups": 2554,
+      "n_satd": 2037,
+      "class_counts": {
+        "NON-SATD": 947,
+        "DESIGN/CODE": 1257,
+        "REQUIREMENT": 631,
+        "DEFECT": 61,
+        "TEST": 79,
+        "DOCUMENTATION": 9
+      },
+      "project_counts": {
+        "tensorflow": 1226,
+        "swift": 1002,
+        "godot": 618,
+        "bitcoin": 79,
+        "react-native": 59
+      },
+      "pct_of_candidates": 15.54
+    },
+    "t1b_strat_test": {
+      "n": 2571,
+      "pct": 7.33,
+      "n_groups": 2310,
+      "n_satd": 1673,
+      "class_counts": {
+        "NON-SATD": 898,
+        "DESIGN/CODE": 1074,
+        "REQUIREMENT": 459,
+        "DEFECT": 61,
+        "TEST": 72,
+        "DOCUMENTATION": 7
+      },
+      "project_counts": {
+        "tensorflow": 1104,
+        "swift": 884,
+        "godot": 477,
+        "bitcoin": 63,
+        "react-native": 43
+      },
+      "pct_of_candidates": 13.39
+    },
+    "t2_folds": {
+      "n": 13069,
+      "per_fold_class_counts": [
+        {
+          "DESIGN/CODE": 816,
+          "REQUIREMENT": 376,
+          "DEFECT": 51,
+          "TEST": 34,
+          "DOCUMENTATION": 2
+        },
+        {
+          "DESIGN/CODE": 827,
+          "REQUIREMENT": 400,
+          "DEFECT": 37,
+          "TEST": 54,
+          "DOCUMENTATION": 5
+        },
+        {
+          "DESIGN/CODE": 811,
+          "REQUIREMENT": 366,
+          "DEFECT": 37,
+          "TEST": 45,
+          "DOCUMENTATION": 4
+        },
+        {
+          "DESIGN/CODE": 851,
+          "REQUIREMENT": 381,
+          "DEFECT": 35,
+          "TEST": 39,
+          "DOCUMENTATION": 5
+        },
+        {
+          "DESIGN/CODE": 832,
+          "REQUIREMENT": 383,
+          "DEFECT": 47,
+          "TEST": 24,
+          "DOCUMENTATION": 7
+        },
+        {
+          "DESIGN/CODE": 827,
+          "REQUIREMENT": 405,
+          "DEFECT": 53,
+          "TEST": 46,
+          "DOCUMENTATION": 6
+        },
+        {
+          "DESIGN/CODE": 813,
+          "REQUIREMENT": 384,
+          "DEFECT": 44,
+          "TEST": 41,
+          "DOCUMENTATION": 5
+        },
+        {
+          "DESIGN/CODE": 868,
+          "REQUIREMENT": 397,
+          "DEFECT": 52,
+          "TEST": 54,
+          "DOCUMENTATION": 5
+        },
+        {
+          "DESIGN/CODE": 829,
+          "REQUIREMENT": 369,
+          "DEFECT": 46,
+          "TEST": 41,
+          "DOCUMENTATION": 3
+        },
+        {
+          "DESIGN/CODE": 768,
+          "REQUIREMENT": 456,
+          "DEFECT": 40,
+          "TEST": 44,
+          "DOCUMENTATION": 4
+        }
+      ]
+    },
+    "lopo_bitcoin": {
+      "train": {
+        "n": 33757,
+        "pct": 96.18,
+        "n_groups": 29163,
+        "n_satd": 12881,
+        "class_counts": {
+          "NON-SATD": 20876,
+          "DESIGN/CODE": 8121,
+          "REQUIREMENT": 3875,
+          "DEFECT": 426,
+          "TEST": 413,
+          "DOCUMENTATION": 46
+        },
+        "project_counts": {
+          "tensorflow": 14687,
+          "swift": 9871,
+          "godot": 8545,
+          "react-native": 654
+        }
+      },
+      "test": {
+        "n": 1341,
+        "pct": 3.82,
+        "n_groups": 1285,
+        "n_satd": 188,
+        "class_counts": {
+          "NON-SATD": 1153,
+          "DESIGN/CODE": 121,
+          "REQUIREMENT": 42,
+          "DEFECT": 16,
+          "TEST": 9
+        },
+        "project_counts": {
+          "bitcoin": 1341
+        }
+      },
+      "test_clean": {
+        "n": 1311,
+        "pct": 3.74,
+        "n_groups": 1259,
+        "n_satd": 184,
+        "class_counts": {
+          "NON-SATD": 1127,
+          "DESIGN/CODE": 120,
+          "REQUIREMENT": 39,
+          "DEFECT": 16,
+          "TEST": 9
+        },
+        "project_counts": {
+          "bitcoin": 1311
+        }
+      },
+      "n_leaked_rows": 30,
+      "pct_leaked": 2.24
+    },
+    "lopo_godot": {
+      "train": {
+        "n": 26553,
+        "pct": 75.65,
+        "n_groups": 22891,
+        "n_satd": 11052,
+        "class_counts": {
+          "NON-SATD": 15501,
+          "DESIGN/CODE": 6949,
+          "REQUIREMENT": 3328,
+          "DEFECT": 340,
+          "TEST": 400,
+          "DOCUMENTATION": 35
+        },
+        "project_counts": {
+          "tensorflow": 14687,
+          "swift": 9871,
+          "bitcoin": 1341,
+          "react-native": 654
+        }
+      },
+      "test": {
+        "n": 8545,
+        "pct": 24.35,
+        "n_groups": 7574,
+        "n_satd": 2017,
+        "class_counts": {
+          "NON-SATD": 6528,
+          "DESIGN/CODE": 1293,
+          "REQUIREMENT": 589,
+          "DEFECT": 102,
+          "TEST": 22,
+          "DOCUMENTATION": 11
+        },
+        "project_counts": {
+          "godot": 8545
+        }
+      },
+      "test_clean": {
+        "n": 8428,
+        "pct": 24.01,
+        "n_groups": 7531,
+        "n_satd": 1974,
+        "class_counts": {
+          "NON-SATD": 6454,
+          "DESIGN/CODE": 1288,
+          "REQUIREMENT": 552,
+          "DEFECT": 102,
+          "TEST": 21,
+          "DOCUMENTATION": 11
+        },
+        "project_counts": {
+          "godot": 8428
+        }
+      },
+      "n_leaked_rows": 117,
+      "pct_leaked": 1.37
+    },
+    "lopo_react-native": {
+      "train": {
+        "n": 34444,
+        "pct": 98.14,
+        "n_groups": 29898,
+        "n_satd": 12829,
+        "class_counts": {
+          "NON-SATD": 21615,
+          "DESIGN/CODE": 8078,
+          "REQUIREMENT": 3862,
+          "DEFECT": 435,
+          "TEST": 409,
+          "DOCUMENTATION": 45
+        },
+        "project_counts": {
+          "tensorflow": 14687,
+          "swift": 9871,
+          "godot": 8545,
+          "bitcoin": 1341
+        }
+      },
+      "test": {
+        "n": 654,
+        "pct": 1.86,
+        "n_groups": 533,
+        "n_satd": 240,
+        "class_counts": {
+          "NON-SATD": 414,
+          "DESIGN/CODE": 164,
+          "REQUIREMENT": 55,
+          "DEFECT": 7,
+          "TEST": 13,
+          "DOCUMENTATION": 1
+        },
+        "project_counts": {
+          "react-native": 654
+        }
+      },
+      "test_clean": {
+        "n": 633,
+        "pct": 1.8,
+        "n_groups": 524,
+        "n_satd": 231,
+        "class_counts": {
+          "NON-SATD": 402,
+          "DESIGN/CODE": 162,
+          "REQUIREMENT": 54,
+          "DEFECT": 7,
+          "TEST": 7,
+          "DOCUMENTATION": 1
+        },
+        "project_counts": {
+          "react-native": 633
+        }
+      },
+      "n_leaked_rows": 21,
+      "pct_leaked": 3.21
+    },
+    "lopo_swift": {
+      "train": {
+        "n": 25227,
+        "pct": 71.88,
+        "n_groups": 21317,
+        "n_satd": 8748,
+        "class_counts": {
+          "NON-SATD": 16479,
+          "DESIGN/CODE": 5282,
+          "REQUIREMENT": 2677,
+          "DEFECT": 336,
+          "TEST": 412,
+          "DOCUMENTATION": 41
+        },
+        "project_counts": {
+          "tensorflow": 14687,
+          "godot": 8545,
+          "bitcoin": 1341,
+          "react-native": 654
+        }
+      },
+      "test": {
+        "n": 9871,
+        "pct": 28.12,
+        "n_groups": 9126,
+        "n_satd": 4321,
+        "class_counts": {
+          "NON-SATD": 5550,
+          "DESIGN/CODE": 2960,
+          "REQUIREMENT": 1240,
+          "DEFECT": 106,
+          "TEST": 10,
+          "DOCUMENTATION": 5
+        },
+        "project_counts": {
+          "swift": 9871
+        }
+      },
+      "test_clean": {
+        "n": 9816,
+        "pct": 27.97,
+        "n_groups": 9105,
+        "n_satd": 4292,
+        "class_counts": {
+          "NON-SATD": 5524,
+          "DESIGN/CODE": 2952,
+          "REQUIREMENT": 1219,
+          "DEFECT": 106,
+          "TEST": 10,
+          "DOCUMENTATION": 5
+        },
+        "project_counts": {
+          "swift": 9816
+        }
+      },
+      "n_leaked_rows": 55,
+      "pct_leaked": 0.56
+    },
+    "lopo_tensorflow": {
+      "train": {
+        "n": 20411,
+        "pct": 58.15,
+        "n_groups": 18488,
+        "n_satd": 6766,
+        "class_counts": {
+          "NON-SATD": 13645,
+          "DESIGN/CODE": 4538,
+          "REQUIREMENT": 1926,
+          "DEFECT": 231,
+          "TEST": 54,
+          "DOCUMENTATION": 17
+        },
+        "project_counts": {
+          "swift": 9871,
+          "godot": 8545,
+          "bitcoin": 1341,
+          "react-native": 654
+        }
+      },
+      "test": {
+        "n": 14687,
+        "pct": 41.85,
+        "n_groups": 11986,
+        "n_satd": 6303,
+        "class_counts": {
+          "NON-SATD": 8384,
+          "DESIGN/CODE": 3704,
+          "REQUIREMENT": 1991,
+          "DEFECT": 211,
+          "TEST": 368,
+          "DOCUMENTATION": 29
+        },
+        "project_counts": {
+          "tensorflow": 14687
+        }
+      },
+      "test_clean": {
+        "n": 14354,
+        "pct": 40.9,
+        "n_groups": 11934,
+        "n_satd": 6297,
+        "class_counts": {
+          "NON-SATD": 8057,
+          "DESIGN/CODE": 3702,
+          "REQUIREMENT": 1987,
+          "DEFECT": 211,
+          "TEST": 368,
+          "DOCUMENTATION": 29
+        },
+        "project_counts": {
+          "tensorflow": 14354
+        }
+      },
+      "n_leaked_rows": 333,
+      "pct_leaked": 2.27
+    }
+  },
+  "file_sha256": {
+    "lopo_bitcoin.json": "e627d61621d8d6bfe57edf080af72d9cc039ebd4293072716fabb5bde7694952",
+    "lopo_godot.json": "2fb9532e67e3c39cd7878501865e363e897185f669786adeabafe3116bf5e2b2",
+    "lopo_react-native.json": "02d674ddc05b2a24e93efdbf9c33c0f852f15cedbb7b1c8a8c2272d9a172c612",
+    "lopo_swift.json": "894eeae3a907a04e094ddf6034a0a2c0ad2559c503306b743b4f826982b7ce7b",
+    "lopo_tensorflow.json": "f328faf067449eee7724e1e79b1fa66ce6544d432a50d82cfa5c8ce424171a99",
+    "t1_strat_test.json": "a0a0f38cb99db56e8b1f929b926c2ee0f902c2271e0c8e9039fb300444f9fde2",
+    "t1_strat_train.json": "dcb6167e8778f4b773257fbdb336e1bbe0d2e85dcde474e86373b0a9a72aee83",
+    "t1_strat_val.json": "cce2e6284424be0b766db920b88e5d97727987c2a5bb400cc4ce247f195096ac",
+    "t1b_strat_test.json": "709814715a5d0ab3356172d471e30dbd6827c50d1a1ae17d749dc9dd924a1105",
+    "t1b_strat_train.json": "f144aac60f4f0982990456475414d8709aa3c04e14a7509d14c94f01d95ee0cc",
+    "t1b_strat_val.json": "98b10fd05e0c8f0cb605b327460fe8aa56b4512b9344fecf0bde245f5332df71",
+    "t2_folds.json": "a454c46154e338455ddb03358823559b1a58a46b8c34f5f59c840b6deac9c217"
+  }
+}

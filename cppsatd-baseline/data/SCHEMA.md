@@ -1,11 +1,16 @@
 # CppSATD Schema
 
-**Owner:** Rowshan · **Verified:** Sat 25 Jul 2026 · **Source:** `manual_annotations.csv`, 35,098 rows
-**Reproduce:** `python scripts/profile_schema.py` → `data/SCHEMA_STATS.json`
+**Owner:** Rowshan · **Verified:** Sun 26 Jul 2026 · **Source:** `manual_annotations.csv`, 35,098 rows
+**Reproduce:** `python scripts/profile_schema.py` · `python scripts/profile_tokens.py`
+**Status:** ✅ complete — §8 token distributions filled 26 Jul.
 
 Hamim and Mainul both build against this file. Three things below change how you build:
 **§2 (the row key is not `comment_id`)**, **§5 (`preceding_code` is empty 48% of the
 time)**, and **§6 (the comment leaks into its own context)**.
+
+There is also a **candidate flag the dataset does not ship**. It is re-derived into
+`data/candidates.csv` by `scripts/derive_candidates.py` and is the only source of truth
+for T1b membership — see [COUNTS.md §3](COUNTS.md).
 
 ---
 
@@ -157,40 +162,79 @@ into `src/data.py` and have dedup, splits, and context assembly all call that on
 
 ---
 
-## 7. Duplicates — preview
+## 7. Duplicates — ✅ resolved, see DEDUP_REPORT.md
 
 | Measure | Rows | % |
 |---|---|---|
-| exact duplicate `commenttext` | 4,500 | **12.82%** |
-| normalised duplicate | 4,673 | **13.31%** |
+| rows **sitting in** an exact-duplicate group | 6,351 | **18.10%** |
+| rows **removable** (keep one per group) | 4,500 | 12.82% |
+| rows in a normalised-duplicate group | 6,571 | 18.72% |
+| removable, normalised | 4,676 | 13.32% |
 
-**Over the 5% threshold, so splits must be dedup-aware (risk R1).** Every duplicate group
-lands entirely on one side of every split. Full analysis — cross-project groups, conflicting
-labels, keep/drop decision — belongs in [DEDUP_REPORT.md](DEDUP_REPORT.md), still to do.
+Two different numbers for two different questions — quote 18.10% for "why splits are
+group-aware", 12.82% for "what de-duplication would cost". Both are over the 5% threshold,
+so **risk R1 has fired and every split is dedup-aware** (grouping key:
+`src.data.normalise_comment`, 30,422 groups).
+
+Duplication is **worse inside the positive class** (21.65% of SATD rows vs 15.94% of
+NON-SATD), so leakage would have inflated exactly the class the paper is about.
+**42 groups carry conflicting labels** — `//todo` is labelled REQUIREMENT ×42 and TEST ×5.
+Full analysis, the keep-all decision, and the LOPO cross-project leakage table are in
+[DEDUP_REPORT.md](DEDUP_REPORT.md).
+
+The 13.31% figure quoted before the `normalise_comment` Doxygen fix is **13.32%** after it.
+The fix was correct but moved the headline by 0.01 points; recorded so nobody re-opens it.
 
 ---
 
-## 8. ⏳ Token distributions — pending
+## 8. ✅ Token distributions
 
-Needs the CodeBERT tokenizer (`microsoft/codebert-base`, ~2 MB of tokenizer files), not yet
-fetched. `scripts/profile_tokens.py` will fill this in.
+**Reproduce:** `python scripts/profile_tokens.py` → `data/TOKEN_STATS.json`
+Tokenizer `microsoft/codebert-base` (RoBERTa BPE, 50,265 vocab, `model_max_length` 512) —
+the one M2 actually trains with. **CodeT5 (M3) uses a different tokenizer; if the paper
+reports a CodeT5 truncation rate it must be recomputed, not reused.**
 
-| Stat | `preceding_code` | `succeeding_code` | `commenttext` |
-|---|---|---|---|
-| mean / p50 / p90 / p95 / p99 / max tokens | ⏳ | ⏳ | ⏳ |
+Raw field lengths, in BPE tokens, no special tokens:
+
+| Field | mean | p50 | p75 | p90 | p95 | p99 | max |
+|---|---|---|---|---|---|---|---|
+| `commenttext` | 52.4 | 20 | 44 | 91 | 160 | 754 | **9,641** |
+| `preceding_code` | 94.0 | 3 | 87 | 223 | 352 | 945 | 13,654 |
+| `succeeding_code` | 82.1 | 40 | 95 | 187 | 270 | 575 | 22,227 |
+
+`preceding_code`'s p50 of 3 tokens is the 48.07% empty rate from §5 showing through.
 
 ### Truncation rate per context condition, at max_length 512
 
-| Condition | % truncated | mean tokens |
-|---|---|---|
-| C0 comment only | ⏳ | ⏳ |
-| C1 ±1 line | ⏳ | ⏳ |
-| C2 ±4 lines | ⏳ | ⏳ |
-| C3 ±16 lines | ⏳ | ⏳ |
-| C4 full | ⏳ | ⏳ |
-| C2p 4 preceding only | ⏳ | ⏳ |
-| C2s 4 succeeding only | ⏳ | ⏳ |
+Includes the 2 special tokens. Windows strip the comment from the code fields first (§6).
 
-The line-level data in §5 already suggests truncation will be mild: `commenttext` p95 is
-11 lines and both code fields p95 ≤ 18, so a ±16-line window sits inside 512 tokens for the
-large majority of rows. Confirm before relying on it.
+| Condition | mean | p50 | p90 | p95 | p99 | max | **% truncated** |
+|---|---|---|---|---|---|---|---|
+| C0 comment only | 54.4 | 22 | 93 | 162 | 756 | 9,643 | **1.42%** (499) |
+| C1 ±1 line | 60.7 | 31 | 98 | 166 | 762 | 9,643 | 1.43% (502) |
+| C2 ±4 lines | 122.0 | 96 | 198 | 254 | 828 | 9,729 | 1.59% (559) |
+| C3 ±16 lines | 186.3 | 126 | 399 | 538 | 944 | 9,808 | **5.63%** (1,975) |
+| C4 full | 226.5 | 126 | 439 | 665 | 1,579 | 22,297 | **7.79%** (2,735) |
+| C2p 4 preceding | 81.8 | 53 | 139 | 196 | 768 | 9,729 | 1.46% (512) |
+| C2s 4 succeeding | 95.9 | 70 | 153 | 216 | 794 | 9,643 | 1.55% (544) |
+
+⚠️ These windows are a **profiling estimate**, not the production assembler.
+`src/context.py` (Mainul) owns the real one with symmetric token budgeting; this script
+slices whole lines and truncates naively on the right, which is the pessimistic case.
+Regenerate the table through `context.py` once it lands and compare.
+
+### Three things this settles
+
+1. **Truncation is mild, as §5 predicted — but it is never zero.** Even C0 truncates
+   **1.42%**: 499 comments exceed 512 tokens on their own, one of them by 9,641. No context
+   condition can reach 0% truncation, so a "% truncated" column that reads 0.00 anywhere
+   is a bug, not a result.
+2. **C3 and C4 have the same median (126) and differ only in the tail** — p95 538 vs 665,
+   p99 944 vs 1,579, truncation 5.63% vs 7.79%. Combined with §5's line data (C3's ±16 lines
+   already covers ≥ p90 of both fields), **the C3/C4 collapse Mainul's risk list predicted
+   is confirmed at the token level.** Define C4 as "full, and here is how often it exceeds
+   C3", or drop one. The honest framing: C4 adds context to roughly the tail 10% of rows
+   and costs 2.2 extra points of truncation to do it.
+3. **C2p vs C2s is comparable on length** (mean 81.8 vs 95.9, truncation 1.46% vs 1.55%),
+   so the directional probe is *not* confounded by budget. Its confound is availability
+   (§5) and containment (§6), both of which assembly must handle.
