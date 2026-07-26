@@ -14,16 +14,21 @@ context: C0                    # C0 C1 C2 C3 C4 C2p C2s
 imbalance: I0                  # I0 I1 I2 I3 I4 I5   (T2 only; I0 elsewhere)
 seed: 42                       # one of {13, 42, 1337} -- all three for any reported number
 
+# Hyperparameter defaults, fixed once (02_HAMIM_SAAD_AL_RAJI.md W0 item 7) from
+# CodeBERT/CodeT5 conventions and close enough to Sheikhaei et al. for comparability.
+# Sheikhaei tuned manually and listed it as a limitation; fixing these up front and
+# saying so in the paper is what avoids that criticism.
+# DEVIATE ONLY WITH A RECORDED REASON -- put it in the run's config, not in your head.
 train:
   max_length: 512
   batch_size: 16               # 8 + grad_accum 2 on an 8 GB card (risk R9)
   grad_accum: 1
   lr: 2.0e-5
   epochs: 5
-  warmup_ratio: 0.1
+  warmup_ratio: 0.1            # linear warmup, then decay
   weight_decay: 0.01
   early_stopping_patience: 2   # on val macro-F1
-  fp16: true
+  fp16: true                   # CUDA-only; train.py ignores it on CPU/MPS boxes
 
 eval:
   metrics: [macro_f1, per_class_f1, mcc, accuracy]

@@ -1,16 +1,16 @@
 # Global Progress
 
-**Plan:** [00_GLOBAL_PLAN.md](../00_GLOBAL_PLAN.md) · **Updated:** Sat 25 Jul 2026
+**Plan:** [00_GLOBAL_PLAN.md](../00_GLOBAL_PLAN.md) · **Updated:** Sun 26 Jul 2026
 **Target:** SANER 2027 Research Track · abstract **Mon 21 Sep**, paper **Fri 25 Sep 2026**
 
 | Countdown | Days left |
 |---|---|
-| **G0** — foundation locked | Sun 2 Aug · **8** |
-| **G5** — complete draft, the critical gate | Sun 6 Sep · **43** |
-| Abstract to EasyChair (missing it forfeits the paper) | Mon 21 Sep · **58** |
-| **Paper deadline** | Fri 25 Sep · **62** |
+| **G0** — foundation locked | Sun 2 Aug · **7** |
+| **G5** — complete draft, the critical gate | Sun 6 Sep · **42** |
+| Abstract to EasyChair (missing it forfeits the paper) | Mon 21 Sep · **57** |
+| **Paper deadline** | Fri 25 Sep · **61** |
 
-**Overall: W0 day 1 of 9 weeks. Gates passed 0/9. Runs in registry 0 / ~210.**
+**Overall: W0 day 2 of 9 weeks. Gates passed 0/9. Runs in registry 0 / ~210.**
 
 ---
 
@@ -18,7 +18,7 @@
 
 | Gate | Week | Due | Rowshan | Hamim | Mainul | Verdict |
 |---|---|---|---|---|---|---|
-| **G0** foundation and lock-down | W0 | Sun 2 Aug | 🟡 2/7 | ⬜ 1/7 | ⬜ 0/5 | ⬜ |
+| **G0** foundation and lock-down | W0 | Sun 2 Aug | 🟡 2/7 | 🟡 6/7 | ⬜ 0/5 | ⬜ |
 | **G1** baselines B0–B4 | W1 | Sun 9 Aug | ⬜ | ⬜ | ⬜ | ⬜ |
 | **G2** RQ1 + RQ2 answered | W2 | Sun 16 Aug | ⬜ | ⬜ | ⬜ | ⬜ |
 | **G3** RQ3 answered, incl. directional | W3 | Sun 23 Aug | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -75,14 +75,17 @@ RQ4 imbalance strategies I0–I5 — 0/6 implemented.
 | Component | Owner | Status |
 |---|---|---|
 | Repo + §6 layout | — | ✅ committed on `main` |
-| Pinned environment | Hamim | ✅ conda `cppsatd`, torch 2.6.0+cu126 verified locally · ⚠️ **not verified against the server's CUDA** |
-| `data/splits/` frozen | Rowshan | ⬜ |
-| `src/registry.py` | Hamim | 🟡 stub · ⚠️ schema conflict open |
-| `src/train.py` | Hamim | 🟡 stub |
-| `scripts/runner.py` + `queue/` | Hamim | 🟡 stub |
-| `src/metrics.py` | Hamim | 🟡 stub, no unit tests |
+| Pinned environment (shared laptop) | Hamim | ✅ conda `cppsatd`, torch 2.6.0+cu126 verified locally · ⚠️ **not verified against the server's CUDA** |
+| Pinned environment (Hamim's Mac, dev-only) | Hamim | ✅ separate `cppsatd` env, Apple Silicon, standard torch 2.6.0 wheel, MPS backend confirmed available, `bitsandbytes` skipped (CUDA-only, not needed until W5) |
+| `data/splits/` frozen | Rowshan | ⬜ **the critical-path blocker now** — nothing downstream of it can run for real |
+| `src/registry.py` | Hamim | ✅ 19-column schema, `append()` implemented, dirty-check scoped to `src/`/`configs/`/`scripts/`, 6 tests passing |
+| `src/data.py` (loading + labels) | Rowshan (schema) / Hamim (loading) | 🟡 `load_manual`/`normalise_comment`/label helpers done and tested (27 tests) · context assembly (`assemble()`) delegates to Mainul's `src/context.py`, not yet built |
+| `src/train.py` | Hamim | ✅ HF Trainer entrypoint, config→data→metrics→registry wired, 10 tests passing · B4/M1/M2 only, M3/M4 seq2seq deferred to W2 · real runs blocked on frozen splits |
+| `scripts/runner.py` + `queue/` | Hamim | ✅ FIFO with `p0_`/`p1_`/`p2_` priority, done/failed handling, 6 tests passing |
+| `src/metrics.py` | Hamim | ✅ `classification_report`/`mcnemar`/`bootstrap_macro_f1_ci`, 5 tests against hand-computed toy data |
+| `tests/` + pytest config | Hamim | ✅ 55 tests total (registry, metrics, runner, data, train), `ruff check` clean |
 | `scripts/make_tables.py` | Rowshan + Hamim | 🟡 stub (due W4) |
-| `runs/results.csv` | Hamim | 🟡 header only, **0 rows** |
+| `runs/results.csv` | Hamim | ✅ 19-column header (schema conflict resolved) · 🟡 **0 rows** — first real row blocked on frozen splits |
 | `paper/main.tex` | Rowshan | ⬜ (due W4) |
 
 **The five rules are in force from now:** no number by hand · a run not in the registry
@@ -121,7 +124,7 @@ FP 5,929 + TN 16,100, and 13,069 = TP 13,044 + FN 25. The 13,044/13,069 gap is e
 
 | # | Risk | Status |
 |---|---|---|
-| R1 | Split leakage from duplicate comments | 🔴 **FIRED** — 12.82% exact duplicates, over the 5% threshold. Splits **must** be dedup-aware |
+| R1 | Split leakage from duplicate comments | 🔴 **FIRED** — 12.82% exact duplicates (unaffected by the fix below), over the 5% threshold. Splits **must** be dedup-aware. ⚠️ The *normalised*-dup number (13.31%) was computed with a buggy `normalise_comment` (see Log) and needs recomputing before splits freeze |
 | R2 | Scooped | ✅ novelty re-verified 25 Jul; re-check at G7 |
 | R3 | §3.1 ceiling diluted into "we beat keywords" | 🟡 live for the whole project; Rowshan has veto |
 | R4 | Documentation class scores 0.000 F1 | 🟡 expected; it is a *result*, not a failure |
@@ -166,13 +169,18 @@ FP 5,929 + TN 16,100, and 13,069 = TP 13,044 + FN 25. The 13,044/13,069 gap is e
 
 ## Open decisions
 
-Tracked in [README.md](README.md). Two should be settled **before anyone writes real code**:
+Tracked in [README.md](README.md).
 
-1. **Registry schema** — §6's 15 columns vs Hamim's 19. The 19 are correct
+1. **Registry schema** — ✅ **resolved 26 Jul 2026.** 19 columns
    (`predictions_path` makes W6's McNemar possible; `macro_f1_no_doc` is required by §3.2).
-   `results.csv` currently has the wrong header, and it is free to fix while empty.
-2. **`src/context.py` vs `src/data.py`** for context assembly — Mainul's plan says
-   `context.py`, the scaffold says `data.py`. Settle it or they edit one file all of W3.
+   `src/registry.py` and `runs/results.csv` both updated.
+2. **`src/context.py` vs `src/data.py`** for context assembly — ✅ **resolved 26 Jul
+   2026.** `src/context.py` (Mainul, per his own W0 plan) owns C1–C4/C2p/C2s.
+   `src/data.py`'s `assemble()` is a thin, documented delegating stub so `train.py` has
+   a stable import site; it raises `NotImplementedError` naming `src/context.py` until
+   that module exists. **`progress/README.md`'s open-decisions table still needs
+   updating, and Mainul needs to be told** — neither this file nor Hamim's covers his
+   tracker.
 
 ---
 
@@ -185,3 +193,27 @@ Tracked in [README.md](README.md). Two should be settled **before anyone writes 
 - Zenodo record verified: 15562944 confirmed latest of 3 versions, CC BY 4.0, no version
   string. `manual_annotations.csv` on disk byte-exact — the file W0 actually runs on.
 - Progress trackers created for all three contributors.
+
+**Sun 26 Jul 2026 — W0 day 2**
+- Hamim: resolved both open decisions blocking further `src/` work — the registry
+  schema (19 columns) and context-assembly ownership (`src/context.py`, Mainul, vs
+  `src/data.py`). See Open Decisions above.
+- Hamim: implemented and unit-tested `src/registry.py`, `src/metrics.py`,
+  `scripts/runner.py`, `src/data.py` (loading + labels), and `src/train.py`'s
+  config-driven entrypoint (B4/M1/M2 only — M3/M4 deferred to W2). 55 tests passing,
+  `ruff check` clean. Everything on branch `hamim/w0-harness-offline`, uncommitted.
+- Harness proven end-to-end on synthetic data (real CodeBERT tokenizer, real Trainer
+  loop, registry-valid output record, paired predictions saved) — but this is **not**
+  the literal G0 (500 real examples); that's blocked on the dataset landing.
+- **Bug found and fixed:** the reference `normalise_comment` (originally in
+  `scripts/profile_schema.py`) left Doxygen markers (`//!`, `/*!`, `//!<`) behind,
+  splitting otherwise-identical comments into different dedup groups (risk R1 leakage,
+  worst on Godot/Bitcoin). Fixed in `src/data.py`; `profile_schema.py` now imports the
+  one shared implementation, matching SCHEMA.md §6's own instruction. **Rowshan needs to
+  re-run `profile_schema.py` before freezing splits** — the 13.31% normalised-dup number
+  in SCHEMA.md predates the fix; see the Risk register R1 note above.
+- All of this ran on Hamim's personal Mac (Apple Silicon, no CUDA/GPU) against
+  synthetic/hand-computed data only — no GPU server access and no real dataset were used
+  or needed for any of it.
+- **Actual next blocker:** Rowshan's frozen splits (`data/splits/`). Nothing on Hamim's
+  side moves to a real run without them.
