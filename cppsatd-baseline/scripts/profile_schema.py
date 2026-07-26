@@ -14,13 +14,22 @@ Writes data/SCHEMA_STATS.json and prints a human-readable report.
 """
 
 import json
-import re
+import sys
 from pathlib import Path
 
 import pandas as pd
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw" / "manual_annotations.csv"
-OUT = Path(__file__).resolve().parents[1] / "data" / "SCHEMA_STATS.json"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+# SCHEMA.md §6: one implementation, shared by dedup, splits, and context assembly.
+# Re-exported here so existing `from scripts.profile_schema import normalise_comment`
+# call sites keep working.
+from src.data import normalise_comment  # noqa: E402,F401
+
+RAW = REPO_ROOT / "data" / "raw" / "manual_annotations.csv"
+OUT = REPO_ROOT / "data" / "SCHEMA_STATS.json"
 
 CODE_FIELDS = ["preceding_code", "succeeding_code"]
 PCTS = [0.5, 0.75, 0.9, 0.95, 0.99]
@@ -28,21 +37,6 @@ PCTS = [0.5, 0.75, 0.9, 0.95, 0.99]
 
 def n_lines(s):
     return 0 if not s else s.count("\n") + 1
-
-
-def normalise_comment(text):
-    """Lowercase, strip comment markers, collapse whitespace.
-
-    The dedup analysis and splits.py must both call this, or the dedup boundary and
-    the split boundary drift apart. Kept here until src/data.py is implemented.
-    """
-    if not isinstance(text, str):
-        return ""
-    t = text.replace("\r\n", "\n")
-    t = re.sub(r"/\*+|\*+/", " ", t)          # /* */ and /** */
-    t = re.sub(r"^\s*[*/]+", " ", t, flags=re.M)  # leading // /// //! * on each line
-    t = re.sub(r"\s+", " ", t)
-    return t.strip().lower()
 
 
 def dist(series, label):
